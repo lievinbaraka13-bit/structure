@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Structures Checkpoint</title>
+<style>
+    body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+   .box { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+    input, button { padding: 8px; margin: 5px; }
+   .result { margin-top: 10px; font-weight: bold; color: #2c3e50; }
+</style>
+</head>
+<body>
+
+<h2>Checkpoint: Introduction to Data Structures and Procedural Programming</h2>
+
+<!-- Problem 1 -->
+<div class="box">
+<h3>Problem 1: Sum of Distinct Elements from 2 Sets</h3>
+<p>Enter arrays separated by commas. Ex: 3,1,7,9</p>
+<input type="text" id="set1" placeholder="Set 1">
+<input type="text" id="set2" placeholder="Set 2">
+<button onclick="solveProblem1()">Calculate Sum</button>
+<div class="result" id="result1"></div>
+</div>
+
+<!-- Problem 2 -->
+<div class="box">
+<h3>Problem 2: Dot Product + Orthogonal Check</h3>
+<input type="number" id="size" placeholder="Vector size" min="1">
+<br>
+<input type="text" id="v1" placeholder="Vector 1: 1,2,3">
+<input type="text" id="v2" placeholder="Vector 2: 4,5,6">
+<button onclick="solveProblem2_Procedure()">Test with Procedure</button>
+<button onclick="solveProblem2_Function()">Test with Function</button>
+<div class="result" id="result2"></div>
+</div>
+
+<script>
+// Helper: convert "1,2,3" to array [1,2,3]
+function toArray(str) {
+    return str.split(',').map(s => parseInt(s.trim())).filter(n =>!isNaN(n));
+}
+
+// ===== PROBLEM 1 =====
+// Solution with arrays + nested loops as instructed
+function sumDistinctElements(set1, set2) {
+    let sum = 0;
+
+    // Add elements from set1 not present in set2
+    for (let i = 0; i < set1.length; i++) {
+        let found = false;
+        for (let j = 0; j < set2.length; j++) {
+            if (set1[i] === set2[j]) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            sum += set1[i];
+        }
+    }
+
+    // Add elements from set2 not present in set1 - vice versa
+    for (let i = 0; i < set2.length; i++) {
+        let found = false;
+        for (let j = 0; j < set1.length; j++) {
+            if (set2[i] === set1[j]) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            sum += set2[i];
+        }
+    }
+    return sum;
+}
+
+function solveProblem1() {
+    let set1 = toArray(document.getElementById('set1').value);
+    let set2 = toArray(document.getElementById('set2').value);
+    let sum = sumDistinctElements(set1, set2);
+    document.getElementById('result1').innerHTML =
+        `Sum of distinct elements: ${sum}`;
+}
+
+// ===== PROBLEM 2 =====
+
+// 1. Procedure: calculates dot product, stores result in ps
